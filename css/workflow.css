@@ -1,0 +1,126 @@
+.workflow {
+  background: linear-gradient(90deg, #0b1c2d 0%, #1b2a55 100%);
+  padding: 80px 0;
+}
+
+/* TITLE */
+.workflow-title {
+  color: #ffffff;
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.workflow-subtitle {
+  color: #cbd5e1;
+}
+
+/* WRAPPER */
+.workflow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* EACH ROW */
+.workflow-row {
+  display: grid;
+  grid-template-columns: 1fr 20px 1fr 20px 1fr 20px 1fr;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.workflow-step{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(27,167,167,0.3);
+  border-radius:20px;
+  padding:15px 15px;
+  text-align:center;
+  transition:all .35s ease;
+}
+
+.workflow-step:hover{
+  border-color:#1ba7a7;
+  transform:translateY(-8px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+.workflow-step h5 {
+  color: #ffffff;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.workflow-step p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.step-icon{
+  width:60px;
+  height:60px;
+  background:rgba(27,167,167,0.15);
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 10px;
+  font-size:22px;
+  color:#1ba7a7;
+
+  animation: workflowFloat 4s ease-in-out infinite;
+}
+
+@keyframes workflowFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+
+/* ARROW */
+.step-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  color: #1ba7a7;
+}
+
+/* BOTTOM TEXT */
+.workflow-bottom {
+  margin-top: 80px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1ba7a7;
+}
+
+.step-arrow i{
+  animation: arrowMove 1.5s infinite;
+}
+
+@keyframes arrowMove{
+  0%{transform:translateX(0);}
+  50%{transform:translateX(6px);}
+  100%{transform:translateX(0);}
+}
+/* ===============================
+   MOBILE WORKFLOW FIX
+================================= */
+
+@media (max-width:768px){
+
+  .workflow-row{
+    grid-template-columns: 1fr;   /* stack items */
+    row-gap:20px;
+  }
+
+  .step-arrow{
+    transform: rotate(90deg);     /* arrow points down */
+    font-size:18px;
+  }
+
+  .workflow-step{
+    padding:18px;
+  }
+
+}

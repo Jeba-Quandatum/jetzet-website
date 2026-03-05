@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Travel CRM Software | Jetzet</title>
+  <!-- animation -->
+   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/stats.css">
+<link rel="stylesheet" href="css/problems.css">
+<link rel="stylesheet" href="css/complete.css">
+<link rel="stylesheet" href="css/channels.css">
+<link rel="stylesheet" href="css/features.css">
+<link rel="stylesheet" href="css/workflow.css">
+<link rel="stylesheet" href="css/analytics.css">
+<link rel="stylesheet" href="css/comparison.css">
+<link rel="stylesheet" href="css/testimonial.css">
+<link rel="stylesheet" href="css/impact.css">
+<link rel="stylesheet" href="css/pricing.css">
+<link rel="stylesheet" href="css/built.css">
+<link rel="stylesheet" href="css/faq.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/footer.css">
+
+</head>
+<body>
+
+  <div id="navbar"></div>
+  <div id="hero"></div>
+  <div id="stats"></div>
+  <div id="problems"></div>
+  <div id="complete"></div>
+  <div id="channels"></div>
+  <div id="features"></div>
+  <div id="workflow"></div>
+  <div id="analytics"></div>
+  <div id="comparison"></div>
+  <div id="testimonial"></div>
+  <div id="impact"></div>
+  <div id="pricing"></div>
+  <div id="built"></div>
+  <div id="faq"></div>
+  <div id="contact"></div>
+  <div id="footer"></div>
+
+  <script src="js/loader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: true,
+    easing: 'ease-in-out'
+  });
+</script>
+
+<!-- Animation -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Small delay to ensure loader.js injected sections
+  setTimeout(() => {
+
+    /* Scroll Reveal */
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+      reveals.forEach((el) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 100) {
+          el.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+
+    /* Counter Animation */
+    const counters = document.querySelectorAll(".counter");
+
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute("data-target");
+        const count = +counter.innerText;
+        const increment = target / 50;
+
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCount, 20);
+        } else {
+          counter.innerText = target;
+        }
+      };
+
+      updateCount();
+    });
+
+  }, 500); // wait 500ms for loader.js
+
+});
+</script>
+<!-- scroll -->
+<!-- <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  setTimeout(() => {
+
+    const buttons = document.querySelectorAll(".scroll-contact");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", function () {
+        const contactSection = document.getElementById("contact");
+
+        if (contactSection) {
+          contactSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }
+      });
+    });
+
+  }, 500); // Wait for loader.js
+
+});
+</script> -->
+<!-- accordian -->
+<script>
+document.addEventListener("click", function(e) {
+
+  const question = e.target.closest(".faq-question");
+  if (!question) return;
+
+  const currentAnswer = question.nextElementSibling;
+
+  // Close all other answers
+  document.querySelectorAll(".faq-answer").forEach(answer => {
+    if (answer !== currentAnswer) {
+      answer.style.maxHeight = null;
+      answer.previousElementSibling.querySelector(".faq-icon").style.transform = "rotate(0deg)";
+    }
+  });
+
+  // Toggle current
+  if (currentAnswer.style.maxHeight) {
+    currentAnswer.style.maxHeight = null;
+    question.querySelector(".faq-icon").style.transform = "rotate(0deg)";
+  } else {
+    currentAnswer.style.maxHeight = currentAnswer.scrollHeight + "px";
+    question.querySelector(".faq-icon").style.transform = "rotate(180deg)";
+  }
+
+});
+</script>
+
+<script>
+window.addEventListener("load", function() {
+  document.body.classList.add("page-loaded");
+});
+</script>
+
+<!-- monthly yearly -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // wait for loader.js to inject pricing.html
+  setTimeout(() => {
+
+    const monthlyBtn = document.getElementById("monthlyBtn");
+    const yearlyBtn = document.getElementById("yearlyBtn");
+    const prices = document.querySelectorAll(".price");
+
+    if (!monthlyBtn || !yearlyBtn) return;
+
+    function formatPrice(num){
+      return "₹" + Number(num).toLocaleString("en-IN");
+    }
+
+    monthlyBtn.addEventListener("click", () => {
+
+      monthlyBtn.classList.add("active");
+      yearlyBtn.classList.remove("active");
+
+      prices.forEach(price=>{
+        price.textContent = formatPrice(price.dataset.monthly);
+      });
+
+    });
+
+    yearlyBtn.addEventListener("click", () => {
+
+      yearlyBtn.classList.add("active");
+      monthlyBtn.classList.remove("active");
+
+      prices.forEach(price=>{
+        price.textContent = formatPrice(price.dataset.yearly);
+      });
+
+    });
+
+  }, 500); // wait for pricing.html load
+
+});
+</script>
+<!-- animation stats -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  setTimeout(() => {
+
+    const counters = document.querySelectorAll(".counter");
+
+    const observer = new IntersectionObserver((entries) => {
+
+      entries.forEach(entry => {
+
+        if (!entry.isIntersecting) return;
+
+        const counter = entry.target;
+        const target = parseInt(counter.dataset.target);
+        let count = 0;
+
+        const duration = 2000;
+        const increment = target / (duration / 16);
+
+        const updateCounter = () => {
+
+          count += increment;
+
+          if (count < target) {
+            counter.innerText = Math.floor(count).toLocaleString();
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.innerText = formatNumber(target);
+          }
+
+        };
+
+        updateCounter();
+
+        observer.unobserve(counter);
+
+      });
+
+    }, { threshold: 0.6 });
+
+    counters.forEach(counter => observer.observe(counter));
+
+    function formatNumber(num) {
+
+      if (num >= 1000000) {
+        return (num / 1000000).toFixed(0) + "M+";
+      }
+
+      if (num >= 1000) {
+        return (num / 1000).toFixed(0) + "K+";
+      }
+
+      return num;
+
+    }
+
+  }, 500); // wait for loader.js to inject sections
+
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  setTimeout(() => {
+
+    emailjs.init("2567Nau2Z4rZGRx76");
+
+    const form = document.getElementById("contactForm");
+
+    if (!form) return;
+
+    form.addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      emailjs.sendForm(
+        "service_9fi15g8",
+        "template_lbzlurl",
+        this
+      )
+      .then(function(){
+
+        // Hide form
+        document.getElementById("formWrapper").style.display = "none";
+
+        // Show thank you message
+        document.getElementById("thankYouMessage").classList.remove("d-none");
+
+      })
+      .catch(function(error){
+
+        alert("Failed to send message");
+
+      });
+
+    });
+
+  }, 500);
+
+});
+</script>
+<!-- active navbar -->
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  setTimeout(() => {
+
+    const navLinks = document.querySelectorAll(".jet-link");
+    const sections = document.querySelectorAll("#hero,#stats,#problems,#complete,#channels,#features,#workflow,#analytics,#comparison,#testimonial,#impact,#pricing,#built,#faq,#contact");
+
+    /* Activate link if page opened with hash */
+    if(window.location.hash){
+      const hash = window.location.hash;
+
+      navLinks.forEach(link=>{
+        if(link.getAttribute("href").includes(hash)){
+          link.classList.add("active");
+        }
+      });
+    }
+
+    function updateActiveLink(){
+
+      let current = "hero";
+
+      sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 140;
+
+        if(window.scrollY >= sectionTop){
+          current = section.getAttribute("id");
+        }
+
+      });
+
+      navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if(link.getAttribute("href").includes("#" + current)){
+          link.classList.add("active");
+        }
+
+      });
+
+    }
+
+    window.addEventListener("scroll", updateActiveLink);
+
+    updateActiveLink();
+
+  }, 500);
+
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  // Handle page load with hash (blog → contact etc.)
+  if(window.location.hash){
+    const id = window.location.hash.substring(1);
+    const target = document.getElementById(id);
+
+    if(target){
+      window.scrollTo(0, target.offsetTop - 120);
+    }
+  }
+
+  // Handle clicks inside same page
+  document.querySelectorAll('.jet-link[href^="#"]').forEach(link=>{
+    link.addEventListener("click", function(e){
+      const id = this.getAttribute("href").substring(1);
+      const target = document.getElementById(id);
+
+      if(target){
+        e.preventDefault();
+        window.scrollTo({
+          top: target.offsetTop - 120,
+          behavior: "auto"
+        });
+      }
+    });
+  });
+
+});
+</script>
+</body>
+</html>

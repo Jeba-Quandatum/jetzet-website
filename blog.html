@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jetzet Blog</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+
+  <!-- Blog CSS -->
+  <link rel="stylesheet" href="css/blog.css">
+</head>
+
+<body>
+
+  <div id="navbar"></div>
+
+  <!-- BLOG HERO -->
+  <section class="blog-hero">
+    <div class="container text-center">
+      <h1 class="blog-title">
+        Jetzet <span>Blog</span>
+      </h1>
+      <p class="blog-subtitle">
+        Insights, guides, and strategies to help travel agencies grow with automation and smart CRM.
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOG SECTION -->
+  <section class="blog-section">
+    <div class="container">
+
+    
+
+      <div class="row g-4">
+
+        <!-- Blog Card 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="blog-card">
+            <div class="blog-img">GUIDE</div>
+            <div class="blog-content">
+              <div class="blog-meta">
+                <i class="bi bi-calendar"></i> Feb 20, 2026 · 8 min read
+              </div>
+              <h5 class="blog-heading">
+                Travel CRM Software: The Complete Guide for Travel Agencies
+              </h5>
+              <p class="blog-desc">
+                Discover how Travel CRM software helps automate leads, itineraries, payments and bookings.
+              </p>
+              <a href="travel-crm-guide.html" class="read-more">Read More →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Card 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="blog-card">
+            <div class="blog-img">COMPARISON</div>
+            <div class="blog-content">
+              <div class="blog-meta">
+                Coming Soon · 7 min read
+              </div>
+              <h5 class="blog-heading">
+                Best CRM for Travel Agents: Top 5 Tools Compared
+              </h5>
+              <p class="blog-desc">
+                A detailed comparison of the best CRM platforms built for travel agents and tour operators.
+              </p>
+              <span class="coming-soon">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog Card 3 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="blog-card">
+            <div class="blog-img">HOW-TO</div>
+            <div class="blog-content">
+              <div class="blog-meta">
+                Coming Soon · 6 min read
+              </div>
+              <h5 class="blog-heading">
+                How to Automate Your Travel Booking Process
+              </h5>
+              <p class="blog-desc">
+                Step-by-step guide to replacing manual workflows with booking automation.
+              </p>
+              <span class="coming-soon">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="js/loader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+   <script>
+window.addEventListener("load", function() {
+  document.body.classList.add("page-loaded");
+});
+</script>
+<!-- active link -->
+ <script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  setTimeout(() => {
+
+    const navLinks = document.querySelectorAll(".jet-link");
+
+    navLinks.forEach(link => {
+
+      const href = link.getAttribute("href");
+
+      if(href === "blog.html"){
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
+      }
+
+    });
+
+  }, 300); // wait for loader.js to load navbar
+
+});
+</script>
+</body>
+</html> 
